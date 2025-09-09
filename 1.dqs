@@ -1,0 +1,24 @@
+#!/bin/tcsh
+#
+#$ -cwd
+#$ -S /bin/tcsh
+#$ -l scr_free=50M
+#$ -N PROD_AB_BASES_ONLY_1
+#$ -j y -o 1.out
+
+# set fr_1 = 1
+set fr_1 = 2
+set fr_2 = 100
+
+echo "========================================================="
+echo " JOB STARTED ON: " `date` "AT" `hostname`
+echo "========================================================="
+echo ""
+
+cd ..
+set fr = $fr_1
+
+while( $fr <= $fr_2 )
+  ./CNDO_Vij_DCD.csh AB_prod_Bases BartonMG_dna_ions.psf DNA_production_all.dcd $fr
+  @ fr++  
+end
